@@ -174,6 +174,9 @@ export const TypingGame: React.FC<TypingGameProps> = ({
     setPressedKey(e.key);
     setTimeout(() => setPressedKey(''), 100);
 
+    // 한글 조합 중이면 Enter 무시 (조합 완료 후 처리)
+    if (e.nativeEvent.isComposing) return;
+
     if (e.key === 'Enter' && userInput) {
       checkAnswer();
     }
