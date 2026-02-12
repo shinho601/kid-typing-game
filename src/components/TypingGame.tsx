@@ -39,6 +39,7 @@ export const TypingGame: React.FC<TypingGameProps> = ({
   const [isFinished, setIsFinished] = useState(false);
   const [encouragement, setEncouragement] = useState('');
   const [showEncouragement, setShowEncouragement] = useState(false);
+  const [isCorrectAnswer, setIsCorrectAnswer] = useState(false);
   const [pressedKey, setPressedKey] = useState('');
   const [combo, setCombo] = useState(0);
 
@@ -119,6 +120,7 @@ export const TypingGame: React.FC<TypingGameProps> = ({
     const messages = isCorrect ? encouragements.correct : encouragements.wrong;
     const message = messages[Math.floor(Math.random() * messages.length)];
     setEncouragement(message);
+    setIsCorrectAnswer(isCorrect);
     setShowEncouragement(true);
     setTimeout(() => setShowEncouragement(false), 1000);
   }, []);
@@ -329,7 +331,7 @@ export const TypingGame: React.FC<TypingGameProps> = ({
 
         {/* 격려 메시지 */}
         {showEncouragement && (
-          <div className={`encouragement ${encouragement.includes('👏') || encouragement.includes('⭐') ? 'correct' : 'wrong'}`}>
+          <div className={`encouragement ${isCorrectAnswer ? 'correct' : 'wrong'}`}>
             {encouragement}
           </div>
         )}
