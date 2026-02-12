@@ -128,7 +128,10 @@ export const TypingGame: React.FC<TypingGameProps> = ({
   // 정답 확인
   const checkAnswer = useCallback(() => {
     const currentTarget = targets[currentIndex];
-    const isCorrect = userInput.toLowerCase() === currentTarget.toLowerCase();
+    // 한글 유니코드 정규화 (NFC) 적용 - macOS NFD 입력 호환
+    const normalizedInput = userInput.normalize('NFC').toLowerCase();
+    const normalizedTarget = currentTarget.normalize('NFC').toLowerCase();
+    const isCorrect = normalizedInput === normalizedTarget;
 
     if (isCorrect) {
       playCorrectSound();
