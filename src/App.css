@@ -909,7 +909,7 @@ body {
   color: white;
 }
 
-/* 반응형 */
+/* 반응형 - 태블릿 */
 @media (max-width: 768px) {
   .language-select,
   .mode-select,
@@ -972,5 +972,398 @@ body {
 
   .finger-legend {
     display: none;
+  }
+}
+
+/* 반응형 - 모바일 */
+@media (max-width: 480px) {
+  .app {
+    min-height: 100dvh; /* 모바일 브라우저 주소창 고려 */
+  }
+
+  .main-content {
+    padding: 10px;
+    align-items: flex-start;
+    padding-top: 20px;
+  }
+
+  .scoreboard-btn {
+    top: 10px;
+    right: 10px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+
+  .language-select,
+  .mode-select,
+  .game-container {
+    padding: 20px 15px;
+    margin: 5px;
+    border-radius: 20px;
+    max-width: 100%;
+  }
+
+  .welcome-title {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .welcome-title h1 {
+    font-size: 1.5rem;
+  }
+
+  .welcome-title .emoji {
+    font-size: 2rem;
+  }
+
+  .name-input-section {
+    margin-bottom: 20px;
+  }
+
+  .name-input-section label {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+  }
+
+  .name-input {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 15px;
+    font-size: 1.2rem;
+  }
+
+  .instruction {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+  }
+
+  .language-btn {
+    padding: 20px 25px;
+  }
+
+  .language-btn .flag {
+    font-size: 2.5rem;
+  }
+
+  .language-btn .lang-name {
+    font-size: 1.4rem;
+  }
+
+  .decorations {
+    margin-top: 25px;
+    gap: 15px;
+  }
+
+  .decoration {
+    font-size: 1.2rem;
+  }
+
+  /* 모드 선택 */
+  .mode-select h2 {
+    font-size: 1.5rem;
+    margin-top: 30px;
+  }
+
+  .back-btn {
+    font-size: 1rem;
+    top: 15px;
+    left: 15px;
+  }
+
+  .mode-btn {
+    padding: 20px;
+  }
+
+  .mode-icon {
+    font-size: 2rem;
+  }
+
+  .mode-name {
+    font-size: 1.2rem;
+  }
+
+  .mode-desc {
+    font-size: 0.9rem;
+  }
+
+  .difficulty-badge {
+    top: 10px;
+    right: 10px;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+  }
+
+  .tip-box {
+    padding: 12px 15px;
+    font-size: 0.9rem;
+  }
+
+  /* 게임 화면 */
+  .game-ready h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+  }
+
+  .game-info {
+    padding: 15px;
+    margin-bottom: 20px;
+  }
+
+  .game-info p {
+    font-size: 1rem;
+    margin: 8px 0;
+  }
+
+  .tips {
+    padding: 15px 20px;
+    margin-bottom: 20px;
+  }
+
+  .tips h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+  }
+
+  .tips li {
+    font-size: 0.9rem;
+    padding: 6px 0;
+    padding-left: 20px;
+  }
+
+  .start-btn {
+    padding: 15px 40px;
+    font-size: 1.4rem;
+    border-radius: 40px;
+  }
+
+  /* 게임 진행 */
+  .game-header {
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .header-item {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    border-radius: 20px;
+  }
+
+  .header-icon {
+    font-size: 1rem;
+  }
+
+  .header-value {
+    font-size: 1rem;
+  }
+
+  .typing-area {
+    margin-bottom: 20px;
+  }
+
+  .target-display {
+    margin-bottom: 20px;
+  }
+
+  .target-label {
+    font-size: 1rem;
+    margin-bottom: 8px;
+  }
+
+  .target-text {
+    font-size: 2.5rem;
+    padding: 15px;
+    border-radius: 15px;
+    letter-spacing: 3px;
+  }
+
+  .input-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .typing-input {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 1.4rem;
+    border-radius: 12px;
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 15px 25px;
+    font-size: 1.2rem;
+    border-radius: 12px;
+  }
+
+  .encouragement {
+    font-size: 1.3rem;
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  /* 키보드 - 모바일 */
+  .keyboard-container {
+    margin-top: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+  }
+
+  .keyboard {
+    min-width: fit-content;
+    gap: 5px;
+  }
+
+  .keyboard-row {
+    gap: 4px;
+  }
+
+  .key {
+    width: 28px;
+    height: 32px;
+    font-size: 0.75rem;
+    border-radius: 6px;
+  }
+
+  .space-key {
+    width: 150px !important;
+    height: 32px;
+    font-size: 0.7rem;
+  }
+
+  /* 게임 결과 */
+  .game-result h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+  }
+
+  .result-card {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .player-name {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+  }
+
+  .score-value {
+    font-size: 3rem;
+  }
+
+  .stats {
+    gap: 25px;
+  }
+
+  .stat-icon {
+    font-size: 1.2rem;
+  }
+
+  .stat-value {
+    font-size: 1.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+  }
+
+  .end-encouragement {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+  }
+
+  .result-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .retry-btn,
+  .back-btn-result {
+    width: 100%;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+  }
+
+  /* 점수판 */
+  .scoreboard {
+    padding: 25px 20px;
+    border-radius: 20px;
+    width: 95%;
+    max-height: 85vh;
+  }
+
+  .scoreboard h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  .close-btn {
+    top: 12px;
+    right: 15px;
+    font-size: 1.3rem;
+  }
+
+  .scores-table {
+    border-radius: 12px;
+  }
+
+  .table-header {
+    grid-template-columns: 45px 1fr 60px 60px;
+    padding: 12px 10px;
+    font-size: 0.75rem;
+  }
+
+  .table-row {
+    grid-template-columns: 45px 1fr 60px 60px;
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+
+  .col-rank {
+    font-size: 1rem;
+  }
+
+  .scoreboard-footer {
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+  }
+
+  .clear-btn {
+    width: 100%;
+    padding: 10px 20px;
+  }
+
+  /* 푸터 */
+  .app-footer {
+    padding: 10px;
+    font-size: 0.8rem;
+  }
+
+  /* 배경 장식 숨기기 */
+  .floating-emoji {
+    font-size: 1.5rem;
+    opacity: 0.3;
+  }
+}
+
+/* 아주 작은 화면 */
+@media (max-width: 360px) {
+  .welcome-title h1 {
+    font-size: 1.3rem;
+  }
+
+  .target-text {
+    font-size: 2rem;
+  }
+
+  .key {
+    width: 24px;
+    height: 28px;
+    font-size: 0.65rem;
+  }
+
+  .space-key {
+    width: 120px !important;
   }
 }
