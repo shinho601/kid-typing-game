@@ -75,20 +75,21 @@ export const TypingGame: React.FC<TypingGameProps> = ({
   }, [generateTargets]);
 
   // 게임 종료
-  const endGame = useCallback(() => {
+  const endGame = useCallback((finalScore?: number) => {
     setIsPlaying(false);
     setIsFinished(true);
     playSuccessSound();
 
     const totalAttempts = correctCount + wrongCount;
     const accuracy = totalAttempts > 0 ? Math.round((correctCount / totalAttempts) * 100) : 0;
+    const scoreToSave = finalScore ?? score;
 
     const gameScore: GameScore = {
       id: Date.now().toString(),
       playerName,
       language,
       mode,
-      score,
+      score: scoreToSave,
       accuracy,
       correctCount,
       totalCount: totalAttempts,
@@ -146,8 +147,8 @@ export const TypingGame: React.FC<TypingGameProps> = ({
       if (currentIndex < targets.length - 1) {
         setCurrentIndex((prev) => prev + 1);
       } else {
-        // 모든 문제 완료
-        endGame();
+        // 모든 문제 완료 - 최종 점수 전달
+        endGame(newScore);
       }
     } else {
       playWrongSound();
