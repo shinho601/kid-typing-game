@@ -99,7 +99,9 @@ export const TypingGame: React.FC<TypingGameProps> = ({
     onGameEnd(gameScore);
   }, [correctCount, wrongCount, score, playerName, language, mode, onGameEnd, playSuccessSound]);
 
-  // 타이머
+  // 타이머 (아린이면 실제로는 2배 느리게)
+  const timerInterval = playerName === '아린' ? 2000 : 1000;
+
   useEffect(() => {
     if (!isPlaying) return;
 
@@ -111,10 +113,10 @@ export const TypingGame: React.FC<TypingGameProps> = ({
         }
         return prev - 1;
       });
-    }, 1000);
+    }, timerInterval);
 
     return () => clearInterval(timer);
-  }, [isPlaying, endGame]);
+  }, [isPlaying, endGame, timerInterval]);
 
   // 격려 메시지 표시
   const showEncouragementMessage = useCallback((isCorrect: boolean) => {

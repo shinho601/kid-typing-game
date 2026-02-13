@@ -803,7 +803,38 @@ body {
 .scoreboard h2 {
   text-align: center;
   font-size: 2rem;
-  margin-bottom: 25px;
+  margin-bottom: 15px;
+}
+
+/* 카테고리 탭 */
+.category-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.category-tab {
+  background: #F1F3F5;
+  border: 2px solid transparent;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #666;
+}
+
+.category-tab:hover {
+  background: #E9ECEF;
+}
+
+.category-tab.active {
+  background: var(--secondary-color);
+  color: white;
+  border-color: var(--secondary-color);
 }
 
 .no-scores {
@@ -831,7 +862,7 @@ body {
 
 .table-header {
   display: grid;
-  grid-template-columns: 60px 1fr 80px 80px 100px 100px;
+  grid-template-columns: 60px 1fr 80px 80px 100px 100px 40px;
   background: var(--secondary-color);
   color: white;
   padding: 15px;
@@ -841,11 +872,32 @@ body {
 
 .table-row {
   display: grid;
-  grid-template-columns: 60px 1fr 80px 80px 100px 100px;
+  grid-template-columns: 60px 1fr 80px 80px 100px 100px 40px;
   padding: 12px 15px;
   border-bottom: 1px solid #E0E0E0;
   font-size: 0.95rem;
   align-items: center;
+}
+
+.delete-score-btn {
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+
+.delete-score-btn:hover {
+  color: #FF6B6B;
+  background: #FFF0F0;
+}
+
+.col-delete {
+  text-align: center;
 }
 
 .table-row:last-child {
@@ -962,12 +1014,21 @@ body {
 
   .table-header,
   .table-row {
-    grid-template-columns: 50px 1fr 70px 70px;
+    grid-template-columns: 50px 1fr 70px 70px 40px;
   }
 
   .col-mode,
   .col-date {
     display: none;
+  }
+
+  .category-tabs {
+    gap: 6px;
+  }
+
+  .category-tab {
+    padding: 6px 12px;
+    font-size: 0.8rem;
   }
 
   .finger-legend {
@@ -1308,13 +1369,13 @@ body {
   }
 
   .table-header {
-    grid-template-columns: 45px 1fr 60px 60px;
+    grid-template-columns: 45px 1fr 60px 60px 30px;
     padding: 12px 10px;
     font-size: 0.75rem;
   }
 
   .table-row {
-    grid-template-columns: 45px 1fr 60px 60px;
+    grid-template-columns: 45px 1fr 60px 60px 30px;
     padding: 10px;
     font-size: 0.85rem;
   }

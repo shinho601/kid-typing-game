@@ -45,6 +45,10 @@ function App() {
     }
   };
 
+  const handleDeleteScore = (id: string) => {
+    setScores((prev) => prev.filter((s) => s.id !== id));
+  };
+
   return (
     <div className="app">
       {/* 배경 장식 */}
@@ -102,6 +106,7 @@ function App() {
           scores={scores}
           onClose={() => setShowScoreboard(false)}
           onClearScores={handleClearScores}
+          onDeleteScore={handleDeleteScore}
         />
       )}
 
